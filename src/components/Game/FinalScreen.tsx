@@ -30,10 +30,19 @@ export default function FinalScreen() {
       }
     }
 
-    // Trigger SMS if friendship accepted
+    // Trigger SMS for all choices
+    let message = '';
     if (choice === 'Accept Friendship') {
+      message = 'Hey! I accept your friendship invitation! 💫';
+    } else if (choice === 'Stay Friendship Later') {
+      message = 'Hey! I\'d like to stay friends for now and see where it goes later. ⏳';
+    } else if (choice === 'No Sanjay') {
+      message = 'Hey! I\'ve decided to say no for now. 🌈';
+    }
+
+    if (message) {
       setTimeout(() => {
-        window.location.href = 'sms:+917708361913?body=Hey! I just finished the ANBU Quest and I accept your friendship invitation! 💫';
+        window.location.href = `sms:+917708361913?body=${encodeURIComponent(message)}`;
       }, 1500);
     }
   };
@@ -45,11 +54,9 @@ export default function FinalScreen() {
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>💝</div>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>Thank You!</h2>
           <p>Your choice ({selectedChoice}) has been recorded.</p>
-          {selectedChoice === 'Accept Friendship' && (
-            <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--deep-pink)' }}>
-              Opening your messages to send the confirmation... 📱
-            </p>
-          )}
+          <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--deep-pink)' }}>
+            Opening your messages to send the confirmation... 📱
+          </p>
           <motion.button 
             className="btn-primary" 
             style={{ marginTop: '2rem' }}
@@ -86,18 +93,18 @@ export default function FinalScreen() {
           
           <motion.button
             className="btn-choice"
-            onClick={() => handleChoice('Stay Friends Later')}
+            onClick={() => handleChoice('Stay Friendship Later')}
             whileHover={{ x: 5, backgroundColor: 'var(--pastel-yellow)' }}
           >
-            ⏳ Stay Friends Later
+            ⏳ Stay Friendship Later
           </motion.button>
           
           <motion.button
             className="btn-choice"
-            onClick={() => handleChoice('No, Sanjay')}
+            onClick={() => handleChoice('No Sanjay')}
             whileHover={{ x: 5, backgroundColor: 'var(--pastel-blue)' }}
           >
-            🌈 No, Sanjay
+            🌈 No Sanjay
           </motion.button>
         </div>
 
