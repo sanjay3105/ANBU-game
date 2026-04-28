@@ -1,0 +1,178 @@
+:root {
+  --pastel-pink:   #ffdee9;
+  --pastel-yellow: #fff9c4;
+  --pastel-blue:   #b3e5fc;
+  --soft-red:      #ff8a80;
+  --deep-pink:     #ec407a;
+  --text-dark:     #4a4a4a;
+  --glass:         rgba(255, 255, 255, 0.5);
+  --glass-border:  rgba(255, 255, 255, 0.7);
+  --font-main:     'Poppins', sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #ffdee9 0%, #b5fffc 100%);
+  color: var(--text-dark);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.game-root {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen-container {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 10;
+  text-align: center;
+}
+
+@media (min-width: 441px) {
+  .screen-container {
+    border-left: 1px solid rgba(255,255,255,0.2);
+    border-right: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 50px rgba(0,0,0,0.1);
+  }
+}
+
+.glass-card {
+  background: var(--glass);
+  border: 2px solid var(--glass-border);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.splash-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--deep-pink);
+  margin-bottom: 1rem;
+}
+
+.btn-primary {
+  background: var(--deep-pink);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(236, 64, 122, 0.3);
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.btn-choice {
+  background: white;
+  border: 2px solid var(--pastel-pink);
+  border-radius: 20px;
+  padding: 1rem;
+  width: 100%;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-choice:hover {
+  background: var(--pastel-pink);
+  transform: translateY(-2px);
+}
+
+.input-group {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.glass-input {
+  width: 100%;
+  background: white;
+  border: 2px solid var(--pastel-pink);
+  border-radius: 15px;
+  padding: 1rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(0,0,0,0.05);
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--deep-pink);
+}
+
+.reflex-arena {
+  width: 100%;
+  height: 350px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.reflex-target {
+  position: absolute;
+  font-size: 2.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-back {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: var(--glass);
+  border: 2px solid var(--glass-border);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+}

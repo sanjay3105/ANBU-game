@@ -1,0 +1,110 @@
+'use client';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useGameStore } from '@/store/useGameStore';
+
+export default function FinalScreen() {
+  const { finalScore, journeyId, setScreen } = useGameStore();
+  const [submitted, setSubmitted] = useState(false);
+  const [selectedChoice, setSelectedChoice] = useState('');
+
+  const handleChoice = async (choice: string) => {
+    setSelectedChoice(choice);
+    setSubmitted(true);
+    
+    // Save to backend
+    if (journeyId) {
+      try {
+        await fetch(`/api/journeys/${journeyId}/finish`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            finalScore,
+            endingType: choice,
+            traits: ['ANBU Quest'],
+            metrics: { reflexScore: finalScore }
+          }),
+        });
+      } catch {
+        // Handle offline/error
+      }
+    }
+
+    // Trigger SMS if friendship accepted
+    if (choice === 'Accept Friendship') {
+      setTimeout(() => {
+        window.location.href = 'sms:+917708361913?body=Hey! I just finished the ANBU Quest and I accept your friendship invitation! 💫';
+      }, 1500);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="screen-container">
+        <motion.div className="glass-card" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>💝</div>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>Thank You!</h2>
+          <p>Your choice ({selectedChoice}) has been recorded.</p>
+          {selectedChoice === 'Accept Friendship' && (
+            <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--deep-pink)' }}>
+              Opening your messages to send the confirmation... 📱
+            </p>
+          )}
+          <motion.button 
+            className="btn-primary" 
+            style={{ marginTop: '2rem' }}
+            onClick={() => window.location.reload()}
+          >
+            Play Again
+          </motion.button>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="screen-container">
+      <motion.button 
+        className="btn-back" 
+        onClick={() => setScreen('message')}
+        whileHover={{ x: -3 }}
+        whileTap={{ scale: 0.9 }}
+      >
+        ⬅️
+      </motion.button>
+      <motion.div className="glass-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '1.5rem' }}>Let&apos;s grow together? 🌿</h2>
+        
+        <div className="choices-wrap">
+          <motion.button
+            className="btn-choice"
+            onClick={() => handleChoice('Accept Friendship')}
+            whileHover={{ x: 5, backgroundColor: 'var(--pastel-pink)' }}
+          >
+            🌷 Accept Friendship
+          </motion.button>
+          
+          <motion.button
+            className="btn-choice"
+            onClick={() => handleChoice('Stay Friends Later')}
+            whileHover={{ x: 5, backgroundColor: 'var(--pastel-yellow)' }}
+          >
+            ⏳ Stay Friends Later
+          </motion.button>
+          
+          <motion.button
+            className="btn-choice"
+            onClick={() => handleChoice('No, Sanjay')}
+            whileHover={{ x: 5, backgroundColor: 'var(--pastel-blue)' }}
+          >
+            🌈 No, Sanjay
+          </motion.button>
+        </div>
+
+        <p style={{ marginTop: '1.5rem', fontSize: '0.8rem', opacity: 0.6 }}>
+          Your response is safe and respected. 💛
+        </p>
+      </motion.div>
+    </div>
+  );
+}
