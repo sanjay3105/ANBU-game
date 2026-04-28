@@ -15,8 +15,6 @@ const screenVariants = {
   exit: { opacity: 0, scale: 1.05 },
 };
 
-const screenTransition = { duration: 0.4, ease: 'easeOut' };
-
 export default function GameController() {
   const screen = useGameStore((s) => s.screen);
 
@@ -38,7 +36,7 @@ export default function GameController() {
           initial="initial"
           animate="animate"
           exit="exit"
-          transition={screenTransition}
+          transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ width: '100%', height: '100%' }}
         >
           {screenMap[screen]}
