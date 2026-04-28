@@ -38,6 +38,8 @@ export default function FinalScreen() {
       message = 'Hey! I\'d like to stay friends for now and see where it goes later. ⏳';
     } else if (choice === 'No Sanjay') {
       message = 'Hey! I\'ve decided to say no for now. 🌈';
+    } else if (choice === 'Auto Send Response') {
+      message = 'Hey! I\'m using the Auto-Response: I accept your friendship invitation! 🚀✨';
     }
 
     if (message) {
@@ -53,7 +55,7 @@ export default function FinalScreen() {
         <motion.div className="glass-card" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>💝</div>
           <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>Thank You!</h2>
-          <p>Your choice ({selectedChoice}) has been recorded.</p>
+          <p>Your choice ({selectedChoice === 'Auto Send Response' ? 'Antigravity\'s Choice' : selectedChoice}) has been recorded.</p>
           <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--deep-pink)' }}>
             Opening your messages to send the confirmation... 📱
           </p>
@@ -105,6 +107,18 @@ export default function FinalScreen() {
             whileHover={{ x: 5, backgroundColor: 'var(--pastel-blue)' }}
           >
             🌈 No Sanjay
+          </motion.button>
+
+          <div style={{ margin: '1rem 0', opacity: 0.3 }}>——— or ———</div>
+
+          <motion.button
+            className="btn-choice"
+            style={{ border: '2px solid var(--deep-pink)', background: 'rgba(236, 64, 122, 0.05)' }}
+            onClick={() => handleChoice('Auto Send Response')}
+            whileHover={{ scale: 1.02, backgroundColor: 'rgba(236, 64, 122, 0.1)' }}
+            whileTap={{ scale: 0.98 }}
+          >
+            🚀 Auto Send Response
           </motion.button>
         </div>
 
